@@ -2123,9 +2123,40 @@ through degree eight. The program also counts lag lists for small
 spans. The stochastic comparison, estimates uniform in time and
 passage to both limits are analytic.
 
-\section*{Author contributions and use of AI}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+\clearpage
+\pdfbookmark[1]{Formalization}{formalization}
+\section*{Formalization}
+Lean~4 verifies the deduction of the cumulant limits in Theorem~\ref{thm:rates} and the absolute off-diagonal limit in \eqref{eq:35} from explicit coupling, moment, stationarity and half-wave hypotheses, and of the speed expansion in Corollary~\ref{cor:speed} under additional ramp comparison, width and almost-sure speed assumptions, without establishing these inputs for the Itô--Walsh solution.
+For \eqref{eq:35} the proof groups lags by spans in
+\([k^6,(k+1)^6)\) and obtains the limit by summable domination.
+The displayed cutoff bound is outside the formalization.
 
+The coupling hypothesis tests equality of mass-centered profiles at
+scheduled endpoints. The horizon is \(nT\) for warm-up and
+\((m+n+1)T\) for a restart after block \(m\).
+If a scheduled match has occurred by the comparison horizon, the two futures from that horizon agree up to a single spatial translation.
+No such agreement is required between an earlier match and the horizon.
+The overlap duration \(b\) in blocks may vary across trial records
+under a common bound, whereas Proposition~\ref{prop:overlap} fixes
+\(b_L\) for each \(N\).
+
+Lean assumes that preparation retains at least \(3/4\) of the eligible
+mass and that at least \(1/2\) of the prepared mass matches at the
+scheduled endpoint. From these bounds and the width estimate it derives
+the \(5/8\) recurrence and the resulting failure bound. In the trial
+hypotheses only the match sets carry an explicit measurability
+assumption. The final failure indicator must also be observable.
+Interpreting the other restricted masses as probabilities requires
+a separate measurability argument.
+
+Lean verifies a scalar barrier inequality. The backward-test estimate
+\eqref{eq:30} and its use in proving the overlap of
+Proposition~\ref{prop:overlap} remain outside the formalization.
+
+\section*{Author contributions and use of AI}
+This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}

@@ -4,7 +4,7 @@ Peiwei Wu and Qian Peng
 December 26, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [MIT license](LICENSE)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 archive](fkpp-aim986-lean4-l90.tar.xz) · [Finite checks](verify.py) · [MIT license](LICENSE)
 
 ## Result
 
@@ -51,7 +51,37 @@ why the two questions differ.
 | 8–9 | Couple the profiles, prove mixing in (31), and obtain the stationary conditional estimate (32). |
 | 10 | Sum over all relative lags in (35), transfer the rates to the step at real times, and identify the edge speed for the ramp. |
 
-## Reproduction
+## Lean 4 formalization
+
+The [archive](fkpp-aim986-lean4-l90.tar.xz) contains the Lean sources,
+dependency manifest, proof export and verification logs. The
+principal results in `LEAN_BUNDLE/FKPP.lean` are **conditional**.
+
+| Lean theorem | What follows from the hypotheses |
+| --- | --- |
+| `rates_from_trials_and_windows` | The real-time limits at one common threshold and the subsequent weak-noise limit for each fixed order in Theorem 1. |
+| `stationary_tail_from_trials_and_windows` | Absolute summability and the off-diagonal limit in (35), using a different summable bound. |
+| `edge_from_trials_and_windows` | The expansion in Corollary 1 and the normalized limit under additional ramp comparison, width and almost-sure speed hypotheses. |
+
+The formalization leaves the coupling, moment, stationarity and half-wave
+inputs for the Itô–Walsh solution unproved. The paper's Formalization
+section and the archive's README explain the trial assumptions and the
+role of (30) in Proposition 3.
+
+The archive compresses the full proof export directly with XZ. To restore
+its original gzip encoding and check the audited files offline, run
+
+~~~sh
+tar -xJf fkpp-aim986-lean4-l90.tar.xz
+python3 -I -S -B fkpp-aim986-lean4-l90/restore_export.py
+python3 -I -S -B fkpp-aim986-lean4-l90/LEAN_BUNDLE/verify_bundle.py
+~~~
+
+These commands check file integrity and recorded results. They do not
+invoke Lean or replay proof terms. The archive's README describes the
+two checksum lists and links to the original verification record.
+
+## Finite checks and PDF build
 
 Use Python 3.8 or later with assertions enabled. The script uses the
 standard library and needs no data files or network connection. From
@@ -71,10 +101,9 @@ The stochastic estimates, absolute summability, limiting constants and
 edge-speed argument are proved in the paper. These calculations do
 not simulate the equation or formally verify the analytic proof.
 
-To rebuild the PDF with a current TeX Live installation, run the following
-commands in this directory. References are included in the source.
+To rebuild the PDF with Tectonic, run the following command in this
+directory. References are included in the source.
 
 ~~~sh
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
+tectonic -X compile main.tex
 ~~~
